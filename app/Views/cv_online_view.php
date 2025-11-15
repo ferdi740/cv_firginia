@@ -1,5 +1,5 @@
 <?php 
-// app/Views/cv_online_view.php - Layout Baru: Minimalis, Satu Kolom, dan Berurutan
+// app/Views/cv_online_view.php - DESIGN FIXED + PENDIDIKAN MUNCUL
 
 // PASTIKAN SEMUA VARIABEL DIINISIALISASI UNTUK MENCEGAH ERROR
 if (!isset($pribadi)) { $pribadi = []; }
@@ -24,10 +24,9 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio & Resume | <?= $nama ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" 
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
-          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMD/CDQd/I0bth+92s/B4d9+m+f5/b4o0TfA/W0y2wFp2s2/W3dFf5G8G1x2l2w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Chewy&display=swap" rel="stylesheet">
 
 <style>
@@ -154,7 +153,7 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
     .main-content {
         padding: 40px 5%; 
         background-color: var(--card-bg); /* Latar belakang putih penuh */
-        display: none; 
+        display: none; /* ✅ KEMBALI KE SEMULA - DISEMBUNYIKAN */
     }
     
     .info-card {
@@ -229,13 +228,14 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
         margin: 4px 4px 4px 0;
     }
     
+    /* === FIX TOMBOL BACK === */
     .btn-back-home {
         background-color: var(--main-purple);
         color: var(--text-light);
         font-weight: 600;
         margin-bottom: 20px;
         transition: background-color 0.3s;
-        display: none !important; 
+        display: none; /* ✅ Default hidden */
     }
 
     /* Responsifitas */
@@ -314,12 +314,12 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
                     </div>
                     <div class="col-md-9">
                         <h5 class="fw-bold text-dark"><?= $nama ?></h5>
-                        <p class="small text-muted mb-3"><?= $profesi ?> | **<?= $spesialisasi ?>**</p>
+                        <p class="small text-muted mb-3"><?= $profesi ?></p>
                         <p><?= $tagline ?></p>
                         <div class="d-flex flex-wrap gap-3 small text-muted mt-3">
                             <span><i class="fa-solid fa-envelope me-1"></i> <?= $email ?></span>
                             <span><i class="fa-solid fa-phone me-1"></i> <?= $no_hp ?></span>
-                            <span><i class="fa-solid fa-location-dot me-1"></i> <?= strtok($alamat, ',') ?></span>
+                            <span class="small m-0 mb-1"><i class="fa-solid fa-location-dot me-2 text-danger"></i> <?= $alamat ?></span>
                         </div>
                     </div>
                 </div>
@@ -334,33 +334,51 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
                     </div>
                     <div class="info-card p-4"> 
                         <?php 
-                        $pengalaman_reversed = is_array($pengalaman) ? array_reverse($pengalaman) : []; 
-                        foreach ($pengalaman_reversed as $exp): 
+                        if (is_array($pengalaman) && !empty($pengalaman)):
+                            foreach ($pengalaman as $exp): 
                         ?>
                         <div class="list-item">
-                            <span class="period"><i class="fa-solid fa-calendar-alt me-1"></i> <?= $exp['tahun'] ?></span>
-                            <h6><i class="fa-solid fa-briefcase me-1 text-primary"></i> <?= $exp['posisi'] ?></h6>
-                            <p class="m-0 fw-bold"><i class="fa-solid fa-building me-1 text-info"></i> <?= $exp['institusi'] ?></p>
-                            <p class="small text-muted mt-2 mb-0"><i class="fa-solid fa-circle-info me-1 text-secondary"></i> <?= $exp['deskripsi'] ?></p>
+                            <span class="period"><i class="fa-solid fa-calendar-alt me-1"></i> <?= $exp['tahun'] ?? '' ?></span>
+                            <h6><i class="fa-solid fa-briefcase me-1 text-primary"></i> <?= $exp['posisi'] ?? 'Posisi' ?></h6>
+                            <p class="m-0 fw-bold"><i class="fa-solid fa-building me-1 text-info"></i> <?= $exp['institusi'] ?? 'Institusi' ?></p>
+                            <p class="small text-muted mt-2 mb-0"><i class="fa-solid fa-circle-info me-1 text-secondary"></i> <?= $exp['deskripsi'] ?? '' ?></p>
                         </div>
-                        <?php endforeach; ?>
+                        <?php 
+                            endforeach; 
+                        else:
+                        ?>
+                        <p class="text-muted small">Data pengalaman belum tersedia.</p>
+                        <?php endif; ?>
                     </div>
                     
+                    <!-- ✅ BAGIAN PENDIDIKAN YANG SUDAH DIPERBAIKI -->
                     <div class="section-title-numbered">
                         EDUCATION <span>02</span>
                     </div>
                     <div class="info-card p-4"> 
                         <?php 
-                        $pendidikan_reversed = is_array($pendidikan) ? array_reverse($pendidikan) : []; 
-                        foreach ($pendidikan_reversed as $edu): 
+                        if (is_array($pendidikan) && !empty($pendidikan)):
+                            foreach ($pendidikan as $edu): 
                         ?>
                         <div class="list-item">
-                            <span class="period"><i class="fa-solid fa-calendar-alt me-1"></i> <?= $edu['tahun'] ?></span>
-                            <h6><i class="fa-solid fa-graduation-cap me-1 text-success"></i> <?= $edu['institusi'] ?></h6>
-                            <p class="m-0 fw-bold"><i class="fa-solid fa-book-open me-1 text-warning"></i> <?= $edu['jurusan'] ?> (<?= $edu['level'] ?>)</p>
-                            <p class="small text-muted mt-2 mb-0"><i class="fa-solid fa-circle-info me-1 text-secondary"></i> <?= $edu['deskripsi'] ?></p>
+                            <span class="period"><i class="fa-solid fa-calendar-alt me-1"></i> <?= $edu['tahun'] ?? '' ?></span>
+                            <h6><i class="fa-solid fa-graduation-cap me-1 text-success"></i> <?= $edu['institusi'] ?? 'Nama Institusi' ?></h6>
+                            <p class="m-0 fw-bold"><i class="fa-solid fa-book-open me-1 text-warning"></i> <?= $edu['jurusan'] ?? 'Jurusan' ?> (<?= $edu['level'] ?? '' ?>)</p>
+                            
+                            <?php if (isset($edu['ipk']) && $edu['ipk'] > 0): ?>
+                            <p class="small fw-bold text-success mt-2 mb-0" style="color: var(--pink-accent) !important;">
+                                <i class="fa-solid fa-star me-1"></i> IPK: <?= number_format((float)$edu['ipk'], 2) ?>
+                            </p>
+                            <?php endif; ?>
+
+                            <p class="small text-muted mt-2 mb-0"><i class="fa-solid fa-circle-info me-1 text-secondary"></i> <?= $edu['deskripsi'] ?? '' ?></p>
                         </div>
-                        <?php endforeach; ?>
+                        <?php 
+                            endforeach; 
+                        else:
+                        ?>
+                        <p class="text-muted small">Data pendidikan belum tersedia.</p>
+                        <?php endif; ?>
                     </div>
 
                     <div class="section-title-numbered">
@@ -371,10 +389,15 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
                             <i class="fa-solid fa-lightbulb me-1 text-primary"></i> Kemampuan teknis dan *soft skill* yang relevan.
                         </p>
                         <div class="mb-2">
-                            <?php foreach ($keahlian as $skill): ?>
-                                <span class="skill-tag"><i class="fa-solid fa-tag me-1"></i> <?= $skill['nama'] ?></span>
-                            <?php endforeach; ?>
-                            <?php if (empty($keahlian)): ?>
+                            <?php 
+                            if (is_array($keahlian) && !empty($keahlian)):
+                                foreach ($keahlian as $skill): 
+                            ?>
+                                <span class="skill-tag"><i class="fa-solid fa-tag me-1"></i> <?= $skill['nama'] ?? 'Skill' ?></span>
+                            <?php 
+                                endforeach; 
+                            else:
+                            ?>
                                 <span class="skill-tag"><i class="fa-solid fa-tag me-1"></i> Teamwork</span>
                                 <span class="skill-tag"><i class="fa-solid fa-tag me-1"></i> Leadership</span>
                             <?php endif; ?>
@@ -386,16 +409,21 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
                     </div>
                     <div class="info-card">
                         <?php 
-                        $proyek_reversed = is_array($proyek) ? array_reverse($proyek) : []; 
-                        foreach ($proyek_reversed as $proj): 
+                        if (is_array($proyek) && !empty($proyek)):
+                            foreach ($proyek as $proj): 
                         ?>
                         <div class="list-item" style="border-left: 0; padding-left: 0;">
-                            <h6 class="text-dark"><i class="fa-solid fa-laptop-code me-1 text-danger"></i> <?= $proj['nama'] ?></h6>
-                            <p class="m-0 small fw-bold"><i class="fa-solid fa-calendar-alt me-1 text-muted"></i> (<?= $proj['tahun'] ?>)</p>
-                            <p class="m-0 small text-muted mt-2"><i class="fa-solid fa-circle-info me-1 text-secondary"></i> <?= $proj['deskripsi'] ?></p>
+                            <h6 class="text-dark"><i class="fa-solid fa-laptop-code me-1 text-danger"></i> <?= $proj['nama'] ?? 'Nama Proyek' ?></h6>
+                            <p class="m-0 small fw-bold"><i class="fa-solid fa-calendar-alt me-1 text-muted"></i> (<?= $proj['tahun'] ?? 'Tahun' ?>)</p>
+                            <p class="m-0 small text-muted mt-2"><i class="fa-solid fa-circle-info me-1 text-secondary"></i> <?= $proj['deskripsi'] ?? '' ?></p>
                         </div>
                         <hr class="my-3">
-                        <?php endforeach; ?>
+                        <?php 
+                            endforeach; 
+                        else:
+                        ?>
+                        <p class="text-muted small">Data proyek belum tersedia.</p>
+                        <?php endif; ?>
                     </div>
 
                     <div class="section-title-numbered">
@@ -405,7 +433,7 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
                         <h6 class="fw-bold mb-3 mt-2"><i class="fa-solid fa-address-book me-1 text-primary"></i> CONTACT DETAILS</h6>
                         <p class="small m-0 mb-1"><i class="fa-solid fa-envelope me-2 text-primary"></i> <?= $email ?></p>
                         <p class="small m-0 mb-1"><i class="fa-solid fa-phone me-2 text-success"></i> <?= $no_hp ?></p>
-                        <p class="small m-0 mb-1"><i class="fa-solid fa-location-dot me-2 text-danger"></i> <?= strtok($alamat, ',') ?></p>
+                        <p class="small m-0 mb-1"><i class="fa-solid fa-location-dot me-2 text-danger"></i> <?= $alamat ?></p>
                         <p class="small m-0 mb-1"><i class="fa-brands fa-linkedin me-2 text-info"></i> LinkedIn Profile</p>
                         
                         <h6 class="fw-bold mb-3 mt-4"><i class="fa-solid fa-heart me-1 text-pink-accent"></i> HOBBIES</h6>
@@ -422,8 +450,7 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
-            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -454,7 +481,7 @@ $foto_url = $pribadi['foto_url'] ?? base_url('images/placeholder.jpg');
                 btnBackHome.addEventListener('click', showLanding);
             }
 
-            // Inisialisasi: Tampilkan landing page di awal
+            // ✅ FIX: Default show landing page, hide about section
             showLanding(); 
         });
     </script>

@@ -1,61 +1,56 @@
 <?php 
-// app/Controllers/CvController.php - Controller Lengkap
-
 namespace App\Controllers;
 
-// Jika Anda menggunakan CodeIgniter 4 standard/default:
+// Panggil KETIGA model
+use App\Models\CvModel; 
+use App\Models\PengalamanModel; 
+use App\Models\PendidikanModel;
+
 class CvController extends BaseController
 {
     public function index()
     {
-        // 1. DATA PRIBADI (Header)
+        // 1. Buat "koneksi" ke semua Model
+        $bioModel = new CvModel();
+        $pengalamanModel = new PengalamanModel(); 
+        $pendidikanModel = new PendidikanModel();
+        
+        // 2. Ambil data biodata dari database
+        $biodata = $bioModel->getBiodata(1);
+
+        if (!$biodata) {
+            $biodata = [
+                'nama' => 'Data Tidak Ditemukan', 'profesi' => '', 'deskripsi' => '',
+                'email' => '', 'telepon' => '', 'alamat' => 'Kota Tidak Ditemukan',
+            ];
+        }
+
+        // 3. DATA PRIBADI (Header) - DINAMIS
         $data['pribadi'] = [
-            'nama' => 'Firginia Lahwa Sakira',
-            'profesi' => 'Mahasiswa S1 Teknik Informatika',
-            'spesialisasi' => 'Web Development | UI/UX Design',
-            'tagline' => 'Saya merupakan Mahasiswa Teknik Informatika S1 yang berdedikasi tinggi dengan fokus mendalam pada pengembangan sistem yang berpusat pada pengguna (user-centric), khususnya dalam ranah UI/UX Design dan Data Analysis. Didukung pengalaman sebagai pengurus organisasi, saya mampu menerjemahkan kebutuhan bisnis menjadi fitur aplikasi yang intuitif, efektif, dan memiliki dampak nyata pada produktivitas tim.',
-            'email' => 'lahwasakirafriginia@gmail.com',
-            'no_hp' => '081381596579',
-            'alamat' => 'Sukabumi, Jawa Barat', 
-            // PASTIKAN FOTO INI ADA DI FOLDER public/images/
-            'foto_url' => base_url('image/firginia_profil..jpg') 
+            'nama'         => $biodata['nama'],
+            'profesi'      => $biodata['profesi'], 
+            'spesialisasi' => $biodata['profesi'], 
+            'tagline'      => $biodata['deskripsi'],
+            'email'        => $biodata['email'],     
+            'no_hp'        => $biodata['telepon'],   
+            'alamat'       => $biodata['alamat'], // Ini nampilin alamat lengkap (sesuai request lo)
+            'foto_url'     => base_url('image/firginia_profil..jpg') 
         ];
         
-        // 2. DATA PENGALAMAN (01 - Work Experiences)
-        $data['pengalaman'] = [
-            [
-                'tahun' => '2024-2025',
-                'posisi' => 'Sekretaris 1',
-                'institusi' => 'Himpunan Mahasiswa Teknik Informatika (HMTI)',
-                'deskripsi' => 'Mengelola surat-menyurat dan arsip internal himpunan. Memastikan semua dokumen tercatat rapi.'
-            ],
-            [
-                'tahun' => '2025',
-                'posisi' => 'Sekretaris Umum',
-                'institusi' => 'Acara Hari Teknik Informatika',
-                'deskripsi' => 'Bertanggung jawab atas seluruh administrasi, jadwal rapat, dan dokumentasi acara besar.'
-            ],
-        ];
+        // 4. DATA PENGALAMAN (01 - Work Experiences) - DINAMIS
+        $data['pengalaman'] = $pengalamanModel->getAllPengalaman();
+        
+        // 5. DATA PENDIDIKAN (02 - Education) - DINAMIS
+        $data['pendidikan'] = $pendidikanModel->getAllPendidikan();
+        
+        
 
-        // 3. DATA PENDIDIKAN (02 - Education)
-        $data['pendidikan'] = [
-            [
-                'tahun' => '2023-2027',
-                'level' => 'S1',
-                'institusi' => 'Universitas Muhammadiyah Sukabumi',
-                'jurusan' => 'Teknik Informatika',
-                'deskripsi' => 'Mahasiswa aktif tingkat awal dengan IPK yang memuaskan dan fokus pada pengembangan web.'
-            ],
-            [
-                'tahun' => '2020-2023',
-                'level' => 'SMK',
-                'institusi' => 'SMK Yasti 1 Cilant',
-                'jurusan' => 'Teknik Komputer Jaringan',
-                'deskripsi' => 'Aktif di OSIS SMK dan berhasil meraih nilai terbaik di bidang jaringan komputer.'
-            ]
-        ];
+        
+        // ===============================================================
+        // DATA DI BAWAH INI MASIH DUMMY 
+        // ===============================================================
 
-        // 4. DATA KEAHLIAN (03 - Skills & Expertise)
+        // 6. DATA KEAHLIAN (03 - Skills & Expertise)
         $data['keahlian'] = [
             ['nama' => 'HTML & CSS'],
             ['nama' => 'PHP Codeigniter'],
@@ -66,8 +61,7 @@ class CvController extends BaseController
             ['nama' => 'Communication'],
         ];
 
-        // 5. DATA PROYEK (04 - Projects & Portfolio)
-        // INI PENTING: JANGAN SAMPAI ARRAY INI KOSONG ATAU HILANG!
+        // 7. DATA PROYEK (04 - Projects & Portfolio)
         $data['proyek'] = [
             [
                 'nama' => 'Sistem Informasi Akademik Web',
@@ -82,6 +76,9 @@ class CvController extends BaseController
         ];
         
         // Kirim data ke view
-        return view('cv_online_view', $data);
+        // ... kode data proyek ...
+
+// Kirim data ke view
+return view('cv_online_view', $data);
     }
 }
