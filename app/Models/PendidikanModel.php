@@ -10,9 +10,10 @@ class PendidikanModel extends Model
     protected $primaryKey = 'id';
     protected $returnType = 'array';
 
+    // ✅ HAPUS 'ipk' dari allowedFields
     protected $allowedFields = [
         'jenjang', 'instansi', 'tahun_mulai',
-        'tahun_selesai', 'keterangan', 'ipk'
+        'tahun_selesai', 'keterangan'
     ];
 
     /**
@@ -20,11 +21,10 @@ class PendidikanModel extends Model
      */
     public function getAllPendidikan()
     {
-        // Pastikan query ini tidak ada typo
+        // ✅ HAPUS 'ipk' dari query
         return $this->select("
                         instansi AS institusi,
                         keterangan AS deskripsi,
-                        ipk,
                         CONCAT(tahun_mulai, ' - ', tahun_selesai) AS tahun,
                         CASE
                             WHEN jenjang LIKE 'S1%' THEN 'S1'
@@ -35,7 +35,7 @@ class PendidikanModel extends Model
                             ELSE jenjang
                         END AS jurusan
                     ")
-                    ->orderBy('tahun_selesai', 'DESC') // Urutkan terbaru dulu
+                    ->orderBy('tahun_selesai', 'DESC')
                     ->findAll();
     }
 }

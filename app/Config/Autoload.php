@@ -75,7 +75,9 @@ class Autoload extends AutoloadConfig
      *
      * @var list<string>
      */
-    public $files = [];
+    public $files = [
+        'vendor/codeigniter4/shield/src/Helpers/auth_helper.php',
+    ];
 
     /**
      * -------------------------------------------------------------------
@@ -88,5 +90,5 @@ class Autoload extends AutoloadConfig
      *
      * @var list<string>
      */
-    public $helpers = [];
+    public $helpers = ['auth', 'setting'];
 }
